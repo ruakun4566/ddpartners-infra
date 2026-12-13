@@ -98,19 +98,21 @@
   function setMode(mode) {
     var setup = mode === "setup";
     var change = mode === "change";
+    var reset = mode === "reset";
     $("#lockTitle").textContent = setup
       ? "비밀번호 설정"
-      : change ? "비밀번호 변경" : "비밀번호를 입력하세요";
+      : change ? "비밀번호 변경" : reset ? "비밀번호 초기화" : "비밀번호를 입력하세요";
     $("#lockSub").textContent = setup
       ? "든든파트너스 전산 · 설계사 전용이에요. 처음 한 번, 쓸 비밀번호를 정해 주세요."
       : change ? "지금 쓰는 비밀번호를 확인한 뒤 새 비밀번호로 바꿔요."
+      : reset ? "지금 쓰는 비밀번호를 확인한 뒤, 처음 설정 화면으로 돌아갑니다. 저장된 비밀번호만 지워지고 화면 내용은 그대로예요."
       : "든든파트너스 전산이에요. 설정한 비밀번호를 입력해 주세요.";
-    $("#curWrap").hidden = !change;
-    $("#pwWrap").hidden = false;
+    $("#curWrap").hidden = !(change || reset);
+    $("#pwWrap").hidden = reset;
     $("#pwConfirmWrap").hidden = !(setup || change);
-    $("#keepWrap").hidden = change;
-    $("#lockSubmit").textContent = setup ? "설정하고 열기" : change ? "변경 저장" : "열기";
-    $("#forgotBtn").hidden = setup || change;
+    $("#keepWrap").hidden = change || reset;
+    $("#lockSubmit").textContent = setup ? "설정하고 열기" : change ? "변경 저장" : reset ? "초기화" : "열기";
+    $("#forgotBtn").hidden = setup || change || reset;
     $("#forgotHelp").hidden = true;
     $("#lockError").hidden = true;
     $("#pwInput").value = "";
@@ -120,7 +122,7 @@
     $("#pwInput").setAttribute("autocomplete", setup || change ? "new-password" : "current-password");
     $("#lockScreen").dataset.mode = mode;
     setTimeout(function () {
-      var first = change ? $("#curPw") : $("#pwInput");
+      var first = (change || reset) ? $("#curPw") : $("#pwInput");
       if (first) first.focus({ preventScroll: true });
     }, 120);
   }
@@ -156,8 +158,21 @@
     var cur = $("#curPw").value;
     var keep = $("#keepSession").checked;
 
-    if (mode === "change" && !cur) {
+    if ((mode === "change" || mode === "reset") && !cur) {
       return lockError("지금 쓰는 비밀번호를 입력해 주세요.");
+    }
+    if (mode === "reset") {
+      verifyPassword(cur, rec).then(function (ok) {
+        if (!ok) {
+          $("#curPw").value = "";
+          lockError("지금 쓰는 비밀번호가 맞지 않아요.");
+          $("#curPw").focus();
+          return;
+        }
+        clearLock();
+        showLock("setup");
+      });
+      return;
     }
     if (!pw) return lockError("비밀번호를 입력해 주세요.");
     if (pw.length < 4) return lockError("비밀번호는 4자 이상으로 정해 주세요.");
@@ -236,13 +251,7 @@
     var reset = $("#lock-reset");
     if (reset) reset.addEventListener("click", function () {
       closeMenu();
-      var pw = window.prompt("비밀번호를 지우고 처음 설정 화면으로 돌아갑니다.\n지금 쓰는 비밀번호를 입력해 주세요.");
-      if (pw === null) return;
-      verifyPassword(pw, rec).then(function (ok) {
-        if (!ok) { window.alert("비밀번호가 맞지 않아요."); return; }
-        clearLock();
-        showLock("setup");
-      });
+      showLock("reset");
     });
   }
 
@@ -262,7 +271,8 @@
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
       closeMenu();
-      if ($("#lockScreen").dataset.mode === "change") openApp();
+      var mode = $("#lockScreen").dataset.mode;
+      if (mode === "change" || mode === "reset") openApp();
     });
 
     rec = loadLock();

@@ -6,12 +6,21 @@
 <title>든든파트너스 전산</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="든든파트너스 전산 — 보험 비교·계산 도구와 보험사 실무 정보 (비공개)">
+<meta name="description" content="든든파트너스 전산 — 보험사 46개사 실무 정보, 실손·금융 계산기, 인수·수술·상병 검색 (비공개)">
 <style>
   :root{
-    --navy:#0d1b31; --navy-2:#16294a; --gold:#c9a24a; --gold-soft:#f3e6c6;
+    --navy:#0d1b31; --navy-2:#16294a; --gold:#c9a24a; --gold-soft:#f3e6c6; --gold-ink:#8a6a18;
     --bg:#f4f6fa; --card:#ffffff; --line:#e5e9f1; --ink:#182234; --muted:#6c7889;
+    --soft:#fbfcfe; --chip:#f7f9fc;
     --radius:16px; --shadow:0 1px 2px rgba(16,32,64,.05), 0 10px 24px -18px rgba(16,32,64,.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --navy:#e8edf6; --navy-2:#0f1a2c; --bg:#0b1220; --card:#131c2c; --line:#243044;
+      --ink:#e7ecf5; --muted:#95a1b4; --soft:#16202f; --chip:#182334;
+      --gold-soft:#2a2413; --gold-ink:#e3c47c;
+      --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 24px -18px rgba(0,0,0,.7);
+    }
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -22,236 +31,255 @@
   }
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  img{max-width:100%}
+  [hidden]{display:none !important}
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    position:sticky; top:0; z-index:40; background:rgba(255,255,255,.92);
-    backdrop-filter:saturate(180%) blur(8px); border-bottom:1px solid var(--line);
-  }
-  .topbar-in{max-width:1360px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--navy)}
+  /* ---------- 상단 바 ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:var(--card);
+    border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:1360px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink)}
   .brand .dot{width:10px;height:10px;border-radius:3px;background:var(--gold);display:inline-block}
-  .brand .tag{
-    font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold);
-    border:1px solid var(--gold);border-radius:999px;padding:2px 8px;
-  }
+  .brand .tag{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold-ink);
+    border:1px solid var(--gold);border-radius:999px;padding:2px 8px;background:var(--gold-soft)}
   .topbar .spacer{flex:1}
   .topbar .version{font-size:12px;color:var(--muted)}
 
-  /* ---------- hero ---------- */
+  /* ---------- 히어로 ---------- */
   .hero{
-    background:
-      radial-gradient(1100px 340px at 12% -10%, rgba(201,162,74,.20), transparent 60%),
-      linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 78%);
-    color:#f7f9fc; position:relative; overflow:hidden;
-    border-bottom:3px solid var(--gold);
+    background:radial-gradient(1100px 340px at 12% -10%, rgba(201,162,74,.20), transparent 60%),
+               linear-gradient(160deg,#0d1b31 0%,#16294a 78%);
+    color:#f7f9fc;border-bottom:3px solid var(--gold);
   }
-  .hero::after{
-    content:""; position:absolute; inset:auto -10% -60% -10%; height:120px;
-    background:radial-gradient(closest-side, rgba(255,255,255,.10), transparent);
-  }
-  .hero-in{max-width:1360px;margin:0 auto;padding:52px 28px 46px}
+  .hero-in{max-width:1360px;margin:0 auto;padding:40px 28px 36px}
   .eyebrow{font-size:11px;letter-spacing:.24em;color:rgba(247,249,252,.62);font-weight:600}
-  .hero h1{margin:10px 0 0;font-size:40px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
+  .hero h1{margin:10px 0 0;font-size:38px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
   .hero h1 span{color:var(--gold)}
-  .hero p{margin:12px 0 0;color:rgba(247,249,252,.74);font-size:15px;max-width:640px}
-  .hero-actions{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;
-    font-weight:700;font-size:14px;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
-  }
+  .hero p{margin:12px 0 0;color:rgba(247,249,252,.74);font-size:14.5px;max-width:680px;word-break:keep-all}
+  .hero-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;
+    font-weight:700;font-size:14px;transition:transform .15s ease, background .15s ease}
   .btn:active{transform:translateY(1px)}
   .btn-gold{background:var(--gold);color:#20180a;box-shadow:0 8px 20px -10px rgba(201,162,74,.9)}
   .btn-gold:hover{background:#d5b05c}
   .btn-ghost{border:1px solid rgba(255,255,255,.36);color:#fff}
   .btn-ghost:hover{background:rgba(255,255,255,.10)}
 
-  /* ---------- layout ---------- */
-  .wrap{max-width:1360px;margin:0 auto;padding:28px 28px 64px;display:grid;grid-template-columns:318px 1fr;gap:26px;align-items:start}
-  .rail{position:sticky;top:78px;display:flex;flex-direction:column;gap:10px}
-  .rail-title{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin:4px 2px 2px}
-  .menu-card{
-    display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);
-    border-radius:14px;padding:14px 15px;box-shadow:var(--shadow);transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
-    width:100%;text-align:left;
-  }
-  .menu-card:hover{transform:translateY(-2px);border-color:#d5dbe7;box-shadow:0 14px 28px -20px rgba(16,32,64,.55)}
-  .menu-ic{
-    width:38px;height:38px;border-radius:11px;flex:0 0 38px;display:grid;place-items:center;
-    background:linear-gradient(150deg,#fdf6e6,#f2e2ba);color:#8a6a18;font-weight:800;font-size:13px;
-  }
-  .menu-ic.navy{background:linear-gradient(150deg,#e9eefb,#d7e0f6);color:var(--navy)}
+  /* ---------- 레이아웃 ---------- */
+  .wrap{max-width:1360px;margin:0 auto;padding:26px 28px 64px;display:grid;grid-template-columns:306px 1fr;gap:26px;align-items:start}
+  .rail{position:sticky;top:74px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .rail-title{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted);margin:6px 2px 2px}
+  .menu-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);width:100%;text-align:left;
+    transition:transform .15s ease, border-color .15s ease}
+  .menu-card:hover{transform:translateY(-2px);border-color:#cfd8ea}
+  .menu-ic{width:36px;height:36px;border-radius:11px;flex:0 0 36px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#fdf6e6,#f2e2ba);color:#8a6a18;font-weight:800;font-size:12.5px}
+  .menu-ic.navy{background:linear-gradient(150deg,#e9eefb,#d7e0f6);color:#16294a}
   .menu-txt{min-width:0}
-  .menu-sub{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .menu-tit{font-size:14.5px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-sub{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .menu-tit{display:block;font-size:14px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .menu-go{margin-left:auto;color:#b3bccb;font-size:13px}
-  .rail-note{font-size:11.5px;color:var(--muted);line-height:1.6;padding:8px 4px 0}
+  .rail-note{font-size:11.5px;color:var(--muted);line-height:1.65;padding:8px 4px 0;word-break:keep-all}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .quick-grid button{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 8px;
+    font-size:12.5px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+  .quick-grid button:hover{border-color:var(--gold);color:var(--gold-ink)}
 
-  /* ---------- content ---------- */
-  .section-head{display:flex;align-items:center;gap:12px;margin:2px 0 14px;flex-wrap:wrap}
+  /* ---------- 보험사 ---------- */
+  .section-head{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
   .section-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
-  .count{font-size:12px;color:var(--gold);font-weight:800;border:1px solid var(--gold);border-radius:999px;padding:1px 9px}
+  .count{font-size:12px;color:var(--gold-ink);background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:1px 9px;font-weight:800}
   .section-head .spacer{flex:1}
-  .search{
-    display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
-    border-radius:999px;padding:9px 15px;min-width:220px;box-shadow:var(--shadow)
-  }
-  .search input{border:0;outline:0;font:inherit;font-size:13.5px;width:100%;background:transparent}
+  .search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:9px 15px;min-width:230px;box-shadow:var(--shadow)}
+  .search input{border:0;outline:0;width:100%;background:transparent;color:var(--ink);font-size:13.5px}
   .search svg{flex:0 0 15px;color:#9aa5b6}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
-  .co{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;aspect-ratio:16/11;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    padding:10px;box-shadow:var(--shadow);transition:transform .15s ease, border-color .15s ease;
-  }
+  .group{margin-bottom:26px}
+  .group-head{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+  .group-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .group-head .gcount{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  .group-head .gline{flex:1;height:1px;background:var(--line)}
+  .group-head .gdesc{font-size:11.5px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:11px}
+  .co{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px;
+    display:flex;flex-direction:column;gap:7px;align-items:center;box-shadow:var(--shadow);
+    transition:transform .15s ease, border-color .15s ease}
   .co:hover{transform:translateY(-2px);border-color:#cfd8ea}
-  .co .mono{
-    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;
-    background:var(--navy);color:#fff;letter-spacing:0
-  }
-  .co .nm{
-    font-size:13px;font-weight:700;color:#25324a;text-align:center;line-height:1.35;
-    word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
-  }
-  .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0}
+  .co-logo{width:100%;height:50px;background:#fff;border:1px solid #eef1f6;border-radius:10px;
+    display:grid;place-items:center;padding:7px 9px;overflow:hidden}
+  .co-logo img{max-width:100%;max-height:30px;object-fit:contain;display:block}
+  .co .nm{font-size:12px;font-weight:700;color:var(--ink);text-align:center;line-height:1.3;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:13.5px;padding:38px 0}
 
-  .foot-note{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.7}
-  .foot-note b{color:#4a566b}
+  .foot-note{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.7;word-break:keep-all}
+  .foot-note b{color:var(--ink)}
 
-  /* ---------- modal ---------- */
-  .overlay{
-    position:fixed;inset:0;background:rgba(11,20,35,.5);display:none;align-items:center;justify-content:center;
-    padding:24px;z-index:80;backdrop-filter:blur(2px);
-  }
+  /* ---------- 영업툴 화면 ---------- */
+  .tools-wrap{max-width:1360px;margin:0 auto;padding:26px 28px 70px}
+  .tools-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .tools-top h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .back{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--muted);box-shadow:var(--shadow)}
+  .back:hover{color:var(--ink)}
+  .tools-sub{font-size:12.5px;color:var(--muted);margin:0 0 20px;word-break:keep-all}
+  .cat{margin:0 0 24px}
+  .cat-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+  .cat-head h2{margin:0;font-size:15.5px;font-weight:800}
+  .cat-head span{font-size:11.5px;color:var(--muted)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:9px}
+  .tile{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:11px 12px;text-align:left;box-shadow:var(--shadow);min-width:0;
+    transition:transform .14s ease,border-color .14s ease}
+  .tile:hover{transform:translateY(-2px);border-color:#cfd8ea}
+  .tile .ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+    font-size:12px;font-weight:800;background:linear-gradient(150deg,#e9eefb,#d7e0f6);color:#16294a}
+  .tile .ic.gold{background:linear-gradient(150deg,#fdf6e6,#f2e2ba);color:#8a6a18}
+  .tile .tx{min-width:0;flex:1}
+  .tile .t1{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .t2{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .tile .go{color:#b3bccb;font-size:12px;flex:0 0 auto}
+  .tile .badge{font-size:10px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft);
+    border:1px solid rgba(201,162,74,.5);border-radius:999px;padding:1px 6px;flex:0 0 auto}
+  .cat-note{font-size:11.5px;color:var(--muted);margin:8px 2px 0;line-height:1.6;word-break:keep-all}
+
+  /* ---------- 모달 ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(11,20,35,.5);display:none;align-items:center;justify-content:center;
+    padding:22px;z-index:80;backdrop-filter:blur(2px)}
   .overlay.open{display:flex}
-  .sheet{
-    background:#fff;border-radius:20px;width:min(760px,100%);max-height:86vh;overflow:auto;
-    box-shadow:0 30px 80px -30px rgba(8,16,32,.7);animation:pop .18s ease-out;
-  }
+  .sheet{background:var(--card);border-radius:20px;width:min(780px,100%);max-height:86vh;overflow:auto;
+    box-shadow:0 30px 80px -30px rgba(8,16,32,.7);animation:pop .18s ease-out}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
-  .sheet-head{display:flex;align-items:center;gap:12px;padding:20px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
-  .sheet-head h3{margin:0;font-size:17px;font-weight:800}
-  .sheet-head .x{margin-left:auto;width:34px;height:34px;border-radius:10px;color:#8792a4;display:grid;place-items:center}
-  .sheet-head .x:hover{background:#f2f4f8;color:#3c4759}
-  .sheet-body{padding:20px 22px 24px}
+  .sheet-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--card);z-index:2}
+  .sheet-head h3{margin:0;font-size:17px;font-weight:800;min-width:0}
+  .sheet-head .x{margin-left:auto;width:34px;height:34px;border-radius:10px;color:#8792a4;display:grid;place-items:center;flex:0 0 34px}
+  .sheet-head .x:hover{background:var(--chip);color:var(--ink)}
+  .sheet-body{padding:18px 20px calc(22px + env(safe-area-inset-bottom))}
 
-  .link-row{
-    display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);
-    border-radius:12px;margin-bottom:9px;transition:border-color .15s, background .15s
-  }
-  .link-row:hover{border-color:#cfd8ea;background:#fbfcfe}
+  .link-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+    border-radius:12px;margin-bottom:8px;transition:border-color .15s, background .15s}
+  .link-row:hover{border-color:#cfd8ea;background:var(--soft)}
   .link-row .lr-t{font-size:14px;font-weight:700}
-  .link-row .lr-s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .link-row .lr-s{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
   .link-row .lr-go{margin-left:auto;color:#b3bccb}
 
-  .calc{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;background:#fbfcfe}
-  .calc h4{margin:0 0 4px;font-size:14px}
-  .calc p{margin:0 0 12px;font-size:12px;color:var(--muted)}
-  .calc-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-  .field{display:flex;flex-direction:column;gap:5px}
-  .field label{font-size:11.5px;color:var(--muted);font-weight:700}
-  .field input[type=date]{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:13.5px;background:#fff}
-  .calc button{background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;font-size:13.5px}
-  .calc-out{margin-top:12px;font-size:13.5px;font-weight:700;color:var(--navy);min-height:20px}
-  .calc-out span{color:var(--gold)}
-
-  .kv{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:13.5px;margin:0 0 6px}
+  .kv{display:grid;grid-template-columns:112px 1fr;gap:9px 14px;font-size:13.5px;margin:0}
   .kv dt{color:var(--muted);font-size:12.5px}
-  .kv dd{margin:0;font-weight:600}
-  .block{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
-  .block h4{margin:0 0 10px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:#3d4a5e;background:#fbfcfe}
+  .kv dd{margin:0;font-weight:600;word-break:break-all}
+  .block{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+  .block h4{margin:0 0 9px;font-size:12px;letter-spacing:.08em;color:var(--muted)}
   .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-  .tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left}
-  .tbl th{background:#f7f9fc;color:var(--muted);font-weight:700;width:110px}
-  .soft-note{font-size:12px;color:var(--muted);background:#fbfcfe;border:1px dashed var(--line);border-radius:12px;padding:13px 15px;line-height:1.7}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  .tbl th{background:var(--chip);color:var(--muted);font-weight:700;width:96px}
+  .soft-note{font-size:12px;color:var(--muted);background:var(--soft);border:1px dashed var(--line);
+    border-radius:12px;padding:12px 14px;line-height:1.7;word-break:keep-all}
 
-  @media (max-width:980px){
-    .wrap{grid-template-columns:1fr;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
-    .rail{position:static;flex-direction:column}
-    .hero-in{padding:38px 18px 34px}
-    .hero h1{font-size:30px}
-    .hero p{font-size:14px}
-    .topbar-in{padding:12px 16px}
-    .grid{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:9px}
-    .co{aspect-ratio:1/1;gap:6px;padding:8px}
-    .co .mono{width:30px;height:30px;font-size:11px}
-    .co .nm{font-size:12px}
-    .search{min-width:0;width:100%;order:3}
-    .section-head .spacer{display:none}
-    .menu-card{padding:12px 13px}
-    .sheet-body{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
-  }
+  .co-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .co-head .lg{width:132px;height:52px;background:#fff;border:1px solid #eef1f6;border-radius:12px;display:grid;place-items:center;padding:8px 10px;flex:0 0 132px}
+  .co-head .lg img{max-height:32px;object-fit:contain}
+  .co-head h3{margin:0;font-size:19px;font-weight:800}
+  .co-head p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+
+  /* ---------- 도구 폼 ---------- */
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
+  .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .fld > label,.fld > span{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .fld input,.fld select{border:1px solid var(--line);background:var(--soft);border-radius:10px;
+    padding:10px 11px;font-size:14px;color:var(--ink);width:100%}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);background:var(--card)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .seg button.on{background:#0d1b31;color:#fff;border-color:transparent}
+  .res-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:var(--soft)}
+  .res-big{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+  .res-big em{font-style:normal;color:var(--gold-ink)}
+  .res-line{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.7;word-break:keep-all}
+  .res-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  .res-tbl th,.res-tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+  .res-tbl th{color:var(--muted);font-weight:700;font-size:11.5px}
+  .res-tbl tr:last-child td{border-bottom:0}
+  .hint{font-size:11.5px;color:var(--muted);margin:10px 0 0;line-height:1.7;word-break:keep-all}
+  .search-in{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--soft)}
+  .search-in input{border:0;background:transparent;outline:0;flex:1;font-size:15px;min-width:0}
+  .search-in .clr{color:var(--muted);font-size:16px}
+  .res-card{border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-top:10px;background:var(--card)}
+  .res-card h5{margin:0 0 4px;font-size:14px;font-weight:800}
+  .res-card h5 span{font-size:11px;color:var(--muted);font-weight:700;margin-left:6px}
+  .res-list{max-height:430px;overflow:auto;margin-top:10px}
+  .code{font-variant-numeric:tabular-nums;font-weight:800}
+  .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--chip);border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .rowline{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .rowline:last-child{border-bottom:0}
+  .rowline .nm2{font-weight:700}
+  .rowline .sub2{font-size:11px;color:var(--muted)}
 
   /* ---------- 비밀번호 잠금 ---------- */
-  .lock{
-    position:fixed;inset:0;z-index:200;display:grid;place-items:center;
-    padding:24px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;
-    background:
-      radial-gradient(900px 320px at 50% -10%, rgba(201,162,74,.22), transparent 62%),
-      linear-gradient(160deg, #f7f9fc 0%, #eef2f8 100%);
-  }
+  .lock{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;
+    background:radial-gradient(900px 320px at 50% -10%, rgba(201,162,74,.22), transparent 62%),linear-gradient(160deg,#f7f9fc 0%,#eef2f8 100%)}
   .lock[hidden]{display:none !important}
-  .lock-card{
-    width:100%;max-width:382px;background:#fff;border:1px solid var(--line);
-    border-radius:24px;padding:30px 24px 22px;text-align:center;box-shadow:var(--shadow);
-    border-top:3px solid var(--gold);
-  }
+  .lock-card{width:100%;max-width:382px;background:#fff;border:1px solid #e5e9f1;border-radius:24px;padding:30px 24px 22px;
+    text-align:center;box-shadow:0 1px 2px rgba(16,32,64,.05),0 10px 24px -18px rgba(16,32,64,.35);border-top:3px solid #c9a24a}
   .lock-ico{font-size:28px;line-height:1}
   .lock-link[hidden],.lock-error[hidden],.lock-help[hidden]{display:none !important}
-  .lock-card h1{font-size:19px;font-weight:800;color:var(--navy);margin:10px 0 6px;letter-spacing:-.02em;word-break:keep-all}
-  .lock-sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 20px;word-break:keep-all}
+  .lock-card h1{font-size:19px;font-weight:800;color:#0d1b31;margin:10px 0 6px;letter-spacing:-.02em;word-break:keep-all}
+  .lock-sub{font-size:13px;color:#6c7889;line-height:1.6;margin:0 0 20px;word-break:keep-all}
   #lockForm{text-align:left}
   .lock-field{display:block;margin-bottom:12px}
   .lock-field[hidden]{display:none}
-  .lock-field > span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:0 0 6px 4px}
-  .lock-field input{
-    width:100%;border:1px solid var(--line);background:#f8fafd;border-radius:12px;
-    padding:12px 14px;font-size:15px;color:var(--ink);font-family:inherit;
-  }
-  .lock-field input::placeholder{color:var(--muted);opacity:.75}
-  .lock-field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);background:#fff}
-  .lock-keep{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:2px 2px 14px;cursor:pointer}
+  .lock-field > span{display:block;font-size:11.5px;font-weight:700;color:#6c7889;margin:0 0 6px 4px}
+  .lock-field input{width:100%;border:1px solid #e5e9f1;background:#f8fafd;border-radius:12px;padding:12px 14px;font-size:15px;color:#182234;font-family:inherit}
+  .lock-field input::placeholder{color:#6c7889;opacity:.75}
+  .lock-field input:focus{outline:none;border-color:#c9a24a;box-shadow:0 0 0 3px #f3e6c6;background:#fff}
+  .lock-keep{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:2px 2px 14px;cursor:pointer;color:#182234}
   .lock-keep[hidden]{display:none}
-  .lock-keep input{width:16px;height:16px;accent-color:var(--navy);margin:0;flex:none}
-  .lock-error{
-    background:#fdeae8;color:#b4453c;border-radius:10px;font-size:12.5px;line-height:1.5;
-    padding:9px 12px;margin:0 0 12px;
-  }
-  .lock-btn{
-    width:100%;border:0;border-radius:12px;padding:13px;font-size:14.5px;font-weight:800;
-    background:var(--navy);color:#fff;cursor:pointer;
-  }
+  .lock-keep input{width:16px;height:16px;accent-color:#0d1b31;margin:0;flex:none}
+  .lock-error{background:#fdeae8;color:#b4453c;border-radius:10px;font-size:12.5px;line-height:1.5;padding:9px 12px;margin:0 0 12px}
+  .lock-btn{width:100%;border:0;border-radius:12px;padding:13px;font-size:14.5px;font-weight:800;background:#0d1b31;color:#fff;cursor:pointer}
   .lock-btn:hover{background:#14294a}
-  .lock-foot{font-size:11.5px;color:var(--muted);line-height:1.6;margin:14px 0 0;text-align:center;word-break:keep-all}
-  .lock-help{
-    margin-top:8px;background:#fbf6ea;border:1px solid var(--line);border-radius:12px;
-    padding:10px 12px;text-align:left;
-  }
-  .lock-link{
-    display:block;margin:12px auto 0;border:0;background:none;font-size:11.5px;
-    color:var(--muted);text-decoration:underline;cursor:pointer;font-family:inherit;
-  }
+  .lock-foot{font-size:11.5px;color:#6c7889;line-height:1.6;margin:14px 0 0;text-align:center;word-break:keep-all}
+  .lock-help{margin-top:8px;background:#fbf6ea;border:1px solid #e5e9f1;border-radius:12px;padding:10px 12px;text-align:left}
+  .lock-link{display:block;margin:12px auto 0;border:0;background:none;font-size:11.5px;color:#6c7889;text-decoration:underline;cursor:pointer;font-family:inherit}
   .lock-wrap{position:relative;display:flex;align-items:center}
-  .lock-icobtn{
-    width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;
-    display:grid;place-items:center;font-size:15px;
-  }
+  .lock-icobtn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:15px}
   .lock-icobtn:hover{border-color:var(--gold);background:var(--gold-soft)}
-  .lock-menu{
-    position:absolute;top:calc(100% + 8px);right:0;min-width:172px;padding:6px;
-    background:#fff;border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 12px 30px rgba(16,32,64,.16);display:none;z-index:60;
-  }
+  .lock-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:172px;padding:6px;background:var(--card);
+    border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(16,32,64,.16);display:none;z-index:60}
   .lock-menu.on{display:block}
-  .lock-menu button{
-    display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;
-    font-size:13px;color:var(--ink);font-family:inherit;
-  }
+  .lock-menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-size:13px;color:var(--ink);font-family:inherit}
   .lock-menu button:hover{background:var(--bg)}
   .lock-menu button.danger{color:#b4453c}
+
+  @media (max-width:980px){
+    .wrap{grid-template-columns:1fr;padding:18px 16px calc(40px + env(safe-area-inset-bottom));gap:18px}
+    .rail{position:static}
+    .hero-in{padding:32px 18px 30px}
+    .hero h1{font-size:28px}
+    .hero p{font-size:13.5px}
+    .topbar-in{padding:11px 16px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+    .co{padding:7px;gap:6px;border-radius:12px}
+    .co-logo{height:44px;padding:6px 7px;border-radius:9px}
+    .co-logo img{max-height:24px}
+    .co .nm{font-size:11.5px}
+    .search{min-width:0;width:100%;order:3}
+    .section-head .spacer{display:none}
+    .tools-wrap{padding:18px 16px calc(50px + env(safe-area-inset-bottom))}
+    .tiles{grid-template-columns:1fr 1fr;gap:8px}
+    .tile{padding:10px;gap:9px}
+    .tile .ic{width:30px;height:30px;flex:0 0 30px;font-size:11px}
+    .tile .t1{font-size:12.5px}
+    .tile .t2{font-size:10.5px}
+    .overlay{padding:0;align-items:flex-end}
+    .sheet{width:100%;max-height:92vh;border-radius:20px 20px 0 0}
+    .sheet-body{padding:16px 16px calc(22px + env(safe-area-inset-bottom))}
+    .co-head .lg{width:104px;flex:0 0 104px;height:48px}
+    .kv{grid-template-columns:92px 1fr}
+    .form-grid{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
@@ -308,7 +336,7 @@
         <button type="button" id="lock-reset" class="danger">비밀번호 초기화</button>
       </div>
     </div>
-    <div class="version">v0.1 · 2026.12</div>
+    <div class="version">v0.2 · 2026.12</div>
   </div>
 </header>
 
@@ -316,16 +344,16 @@
   <div class="hero-in">
     <div class="eyebrow">DODEUN PARTNERS · INFRA</div>
     <h1>든든파트너스 <span>전산</span></h1>
-    <p>설계에 필요한 비교·계산 도구와 보험사 실무 정보를 한 화면에 모았습니다. 로그인·회원가입 없이 바로 쓰는 도구만 남겼습니다.</p>
+    <p>보험사 46개사 실무 정보와 설계 도구, 그리고 영업툴 — 업무 링크, 내장 계산기 15종, 인수·수술·상병 검색을 한 화면에 모았습니다.</p>
     <div class="hero-actions">
-      <button class="btn btn-gold" id="btnToolbox">보험·금융 ToolBoX</button>
-      <button class="btn btn-ghost" id="btnScroll">보험사 바로가기</button>
+      <button class="btn btn-gold" id="btnTools" type="button">영업툴 열기</button>
+      <button class="btn btn-ghost" id="btnInsurers" type="button">보험사 바로가기</button>
     </div>
   </div>
 </section>
 
-<main class="wrap">
-  <!-- 좌측 메뉴 -->
+<!-- ═══════════ 보험사 화면 ═══════════ -->
+<main class="wrap" id="viewHome">
   <aside class="rail" aria-label="설계 도구">
     <div class="rail-title">설계 도구</div>
 
@@ -353,16 +381,24 @@
       <span class="menu-go">↗</span>
     </a>
 
-    <button class="menu-card" id="btnToolbox2">
+    <div class="rail-title" style="margin-top:8px">영업툴</div>
+    <button class="menu-card" id="railTools" type="button">
       <span class="menu-ic navy">▦</span>
-      <span class="menu-txt"><span class="menu-sub">설계에 필요한 계산·비교 도구 모음</span><span class="menu-tit">보험·금융 ToolBoX</span></span>
+      <span class="menu-txt"><span class="menu-sub">업무 링크 · 내장 도구 15종</span><span class="menu-tit">보험·금융 영업툴</span></span>
       <span class="menu-go">›</span>
     </button>
 
-    <p class="rail-note">· 비교·계산기는 별도 프로그램(GA World)에서 무료로 제공되며 새 창으로 열립니다.<br>· 회원가입·유료 구독이 필요한 메뉴(담보맛집, 마이손사)는 제외했습니다.</p>
+    <div class="rail-title" style="margin-top:8px">자주 쓰는 내장 도구</div>
+    <div class="quick-grid">
+      <button type="button" data-tool="silbi">실손 계산</button>
+      <button type="button" data-tool="insage">보험나이</button>
+      <button type="button" data-tool="disease">인수 질환</button>
+      <button type="button" data-tool="kcd">상병코드</button>
+    </div>
+
+    <p class="rail-note">· 비교·계산기 4종은 별도 프로그램(GA World)에서 무료로 열립니다.<br>· 회원가입·유료 구독이 필요한 메뉴(담보맛집, 마이손사)는 제외했습니다.</p>
   </aside>
 
-  <!-- 우측 보험사 -->
   <section id="insurers">
     <div class="section-head">
       <h2>보험사 바로가기</h2>
@@ -374,198 +410,61 @@
       </label>
     </div>
 
-    <div class="grid" id="coGrid"></div>
+    <div id="coSections"></div>
 
     <p class="foot-note">
-      <b>보험사 카드</b>를 눌러 실무 정보를 확인하세요. 전산 헬프데스크·고객센터·청구팩스·약관·청구양식·카드납 정보는
-      KB손해보험을 샘플로 넣어 두었고, 나머지 보험사는 순차적으로 채웁니다.
+      <b>보험사 카드</b>를 누르면 전산접속·고객센터·인콜·헬프데스크·청구팩스·약관·청구양식·카드납 정보가 열립니다.
+      실무 정보는 2026-12-13 정리본이며, 보험사 사정에 따라 달라질 수 있습니다.
     </p>
   </section>
 </main>
 
-<!-- ToolBoX 모달 -->
-<div class="overlay" id="toolboxOverlay" role="dialog" aria-modal="true" aria-labelledby="toolboxTitle">
-  <div class="sheet">
-    <div class="sheet-head">
-      <h3 id="toolboxTitle">보험·금융 ToolBoX</h3>
-      <button class="x" data-close aria-label="닫기">✕</button>
-    </div>
-    <div class="sheet-body">
-      <a class="link-row" href="https://www.koicd.kr/mobile/main.do" target="_blank" rel="noopener">
-        <div><div class="lr-t">질병코드 검색</div><div class="lr-s">KOICD · 진단코드 확인</div></div><span class="lr-go">↗</span>
-      </a>
-      <a class="link-row" href="https://kpub.knia.or.kr/productDisc/lostHealth/lostHealthDisclosure.do" target="_blank" rel="noopener">
-        <div><div class="lr-t">실비 보험료 비교공시</div><div class="lr-s">손해보험협회 공시실</div></div><span class="lr-go">↗</span>
-      </a>
-      <a class="link-row" href="https://accident.knia.or.kr/" target="_blank" rel="noopener">
-        <div><div class="lr-t">과실비율 정부포털</div><div class="lr-s">자동차사고 과실비율 인정기준</div></div><span class="lr-go">↗</span>
-      </a>
-      <a class="link-row" href="https://www.kidi.or.kr/home/homeIndex.do" target="_blank" rel="noopener">
-        <div><div class="lr-t">자동차보험 할인·할증 조회</div><div class="lr-s">보험개발원 — 내 차보험료 할인할증조회</div></div><span class="lr-go">↗</span>
-      </a>
-
-      <div class="calc">
-        <h4>보험나이 계산기</h4>
-        <p>생일이 지난 뒤 6개월이 넘으면 보험나이를 한 살 더 계산합니다.</p>
-        <div class="calc-row">
-          <div class="field"><label for="bday">생년월일</label><input type="date" id="bday"></div>
-          <div class="field"><label for="bdate">기준일</label><input type="date" id="bdate"></div>
-          <button id="calcAge">계산</button>
-        </div>
-        <div class="calc-out" id="ageOut"></div>
-      </div>
-    </div>
+<!-- ═══════════ 영업툴 화면 ═══════════ -->
+<main class="tools-wrap" id="viewTools" hidden>
+  <div class="tools-top">
+    <button class="back" id="backHome" type="button">← 보험사</button>
+    <h1>보험·금융 영업툴</h1>
   </div>
-</div>
+  <p class="tools-sub">보험학교 주요업무링크를 옮겨 왔습니다. 타 GA 전산은 빼고, 계산기·검색기는 전산 안에서 바로 계산됩니다. 중복으로 보이는 항목은 합치지 않고 각각 두었습니다.</p>
+  <div id="toolCats"></div>
+</main>
 
-<!-- 보험사 카드 모달 -->
+<!-- 보험사 상세 -->
 <div class="overlay" id="coOverlay" role="dialog" aria-modal="true" aria-labelledby="coTitle">
   <div class="sheet">
     <div class="sheet-head">
       <h3 id="coTitle">보험사</h3>
-      <button class="x" data-close aria-label="닫기">✕</button>
+      <button class="x" data-close aria-label="닫기" type="button">✕</button>
     </div>
     <div class="sheet-body" id="coBody"></div>
   </div>
 </div>
+
+<!-- 도구 -->
+<div class="overlay" id="toolOverlay" role="dialog" aria-modal="true" aria-labelledby="toolTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="toolTitle">도구</h3>
+      <button class="x" data-close aria-label="닫기" type="button">✕</button>
+    </div>
+    <div class="sheet-body" id="toolBody"></div>
+  </div>
 </div>
 
-<script src="lock.js?v=20261213c"></script>
-<script>
-  /* ---------- 보험사 목록 (원본 페이지와 동일한 46개사) ---------- */
-  const COMPANIES = [
-    "KB손해보험","흥국화재","삼성화재","메리츠화재","DB손해보험","현대해상","롯데손해보험",
-    "한화손해보험","예별손해보험","NH농협손해보험","AIG손해보험","하나손해보험","라이나손해보험","AXA손해보험",
-    "삼성생명","한화생명","교보생명","메트라이프생명","미래에셋생명","DB생명","흥국생명",
-    "NH농협생명","하나생명","KB라이프생명","신한라이프","iM라이프","KDB생명","BNP파리바카디프생명",
-    "라이나생명","동양생명","ABL생명","푸본현대생명","교원","CHUBB","IBK연금보험",
-    "우체국보험","The-K","MG새마을금고","수협","신협","삼성화재 다이렉트","원데이보험",
-    "캐롯손해보험","신한EZ손해보험","라이프플래닛","카카오페이손해보험"
-  ];
+<!-- 폴더(교재·소식지) -->
+<div class="overlay" id="folderOverlay" role="dialog" aria-modal="true" aria-labelledby="folderTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="folderTitle">자료</h3>
+      <button class="x" data-close aria-label="닫기" type="button">✕</button>
+    </div>
+    <div class="sheet-body" id="folderBody"></div>
+  </div>
+</div>
+</div>
 
-  /* KB손해보험 샘플 데이터 (원본 페이지에서 확인한 값) */
-  const DETAIL = {
-    "KB손해보험": {
-      rows: [
-        ["회사 전산", "https://nsales.kbinsure.co.kr/eus/ch/ch_index.jsp", "nsales.kbinsure.co.kr"],
-        ["고객센터", "tel:1544-0114", "1544-0114"],
-        ["인콜 모니터링", "tel:1544-0019", "1544-0019"],
-        ["전산 헬프데스크", "tel:1544-8119", "1544-8119"],
-        ["보험금 청구팩스", "tel:0505-136-6500", "0505-136-6500"],
-        ["약관 확인", "https://www.kbinsure.co.kr/CG802030001.ec", "바로가기"],
-        ["보험금 청구양식", "https://www.kbinsure.co.kr/CG205020001.ec", "바로가기"],
-        ["치아보험 청구양식", "https://drive.google.com/drive/folders/1NCXHRzg78kfCzZOb8x6YelCzXFR3DzKm?usp=sharing", "구글드라이브"]
-      ],
-      card: [["수납","계속분 : 설계사 수납"],["카드 범위","계약자, 배우자, 직계가족"],["제휴사","KB, 롯데, BC, 삼성, 신한, 우리, 농협, 씨티, 현대, 하나"]]
-    }
-  };
-
-  const grid = document.getElementById('coGrid');
-  const countEl = document.getElementById('coCount');
-
-  function initials(name){
-    const clean = name.replace(/\((주)\)/g,'').replace(/\s/g,'');
-    if(/^[A-Za-z]/.test(clean)) return clean.slice(0,3).toUpperCase();
-    return clean.slice(0,2);
-  }
-
-  function render(list){
-    grid.innerHTML = list.map(n => `
-      <button class="co" data-name="${n}">
-        <span class="mono">${initials(n)}</span>
-        <span class="nm">${n}</span>
-      </button>`).join('') || `<div class="empty">검색 결과가 없습니다.</div>`;
-    countEl.textContent = list.length + '개사';
-  }
-  render(COMPANIES);
-
-  document.getElementById('coSearch').addEventListener('input', e => {
-    const q = e.target.value.trim().replace(/\s/g,'');
-    render(q ? COMPANIES.filter(n => n.replace(/\s/g,'').includes(q)) : COMPANIES);
-  });
-
-  /* ---------- 모달 공통 ---------- */
-  function openOverlay(el){ el.classList.add('open'); document.body.style.overflow='hidden'; }
-  function closeOverlay(el){ el.classList.remove('open'); document.body.style.overflow=''; }
-
-  document.querySelectorAll('.overlay').forEach(ov => {
-    ov.addEventListener('click', e => { if(e.target === ov) closeOverlay(ov); });
-    ov.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeOverlay(ov)));
-  });
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(closeOverlay);
-  });
-
-  const toolbox = document.getElementById('toolboxOverlay');
-  document.getElementById('btnToolbox').addEventListener('click', () => openOverlay(toolbox));
-  document.getElementById('btnToolbox2').addEventListener('click', () => openOverlay(toolbox));
-
-  /* ---------- 보험사 카드 ---------- */
-  const coOverlay = document.getElementById('coOverlay');
-  const coBody = document.getElementById('coBody');
-  const coTitle = document.getElementById('coTitle');
-
-  grid.addEventListener('click', e => {
-    const btn = e.target.closest('.co'); if(!btn) return;
-    const name = btn.dataset.name;
-    coTitle.textContent = name;
-    const d = DETAIL[name];
-    if(d){
-      coBody.innerHTML = `
-        <dl class="kv">
-          ${d.rows.map(r => `<dt>${r[0]}</dt><dd><a href="${r[1]}" ${r[1].startsWith('tel:')?'':'target="_blank" rel="noopener"'} style="color:#16294a;border-bottom:1px solid #d5dbe7">${r[2]}</a></dd>`).join('')}
-        </dl>
-        <div class="block">
-          <h4>카드납 정보</h4>
-          <table class="tbl">${d.card.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
-          <p class="soft-note" style="margin-top:10px">참고용입니다. 정확한 내용은 보험사 담당자에게 확인하세요.</p>
-        </div>`;
-    } else {
-      coBody.innerHTML = `
-        <p class="soft-note">이 보험사의 전산 헬프데스크·고객센터·청구팩스·약관·청구양식·카드납 정보는 아직 정리 전입니다.<br>
-        원본 페이지처럼 보험사별 실무 정보를 채워 넣을 수 있습니다 — 필요한 보험사를 알려주시면 우선순위로 정리합니다.</p>`;
-    }
-    openOverlay(coOverlay);
-  });
-
-  document.getElementById('btnScroll').addEventListener('click', () => {
-    document.getElementById('insurers').scrollIntoView({behavior:'smooth', block:'start'});
-  });
-
-  /* ---------- 보험나이 계산기 ---------- */
-  const today = new Date();
-  const iso = d => d.toISOString().slice(0,10);
-  document.getElementById('bdate').value = iso(today);
-
-  function insuranceAge(birth, base){
-    let age = base.getFullYear() - birth.getFullYear();
-    const passed = (base.getMonth() > birth.getMonth()) ||
-                   (base.getMonth() === birth.getMonth() && base.getDate() >= birth.getDate());
-    if(!passed) age -= 1;
-
-    // 마지막 생일(또는 지난 생일)에서 6개월이 지났으면 보험나이 +1
-    const lastBirthday = new Date(base.getFullYear(), birth.getMonth(), birth.getDate());
-    if(lastBirthday > base) lastBirthday.setFullYear(lastBirthday.getFullYear() - 1);
-    const sixAfter = new Date(lastBirthday.getFullYear(), lastBirthday.getMonth() + 6, lastBirthday.getDate());
-    // 월말 보정(31일생 등)으로 달이 넘어가는 경우를 되돌림
-    if(sixAfter.getMonth() !== (lastBirthday.getMonth() + 6) % 12){
-      sixAfter.setDate(0);
-    }
-    const insAge = age + (base >= sixAfter ? 1 : 0);
-    return { age, insAge };
-  }
-
-  document.getElementById('calcAge').addEventListener('click', () => {
-    const b = document.getElementById('bday').value;
-    const baseStr = document.getElementById('bdate').value;
-    const out = document.getElementById('ageOut');
-    if(!b || !baseStr){ out.textContent = '생년월일과 기준일을 입력해 주세요.'; return; }
-    const birth = new Date(b + 'T00:00:00');
-    const base = new Date(baseStr + 'T00:00:00');
-    if(birth > base){ out.textContent = '생년월일이 기준일보다 늦습니다.'; return; }
-    const r = insuranceAge(birth, base);
-    out.innerHTML = `만 나이 <span>${r.age}세</span> · 보험나이 <span>${r.insAge}세</span>`;
-  });
-</script>
+<script src="lock.js?v=20261213d"></script>
+<script src="data.js?v=20261213"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

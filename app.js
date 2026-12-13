@@ -148,9 +148,9 @@
   });
 
   /* ═══════════════ 화면 전환 ═══════════════ */
-  var viewHome = $("#viewHome"), viewTools = $("#viewTools");
-  function showTools() { viewHome.hidden = true; viewTools.hidden = false; window.scrollTo(0, 0); }
-  function showHome() { viewTools.hidden = true; viewHome.hidden = false; window.scrollTo(0, 0); }
+  var viewHome = $("#viewHome"), viewTools = $("#viewTools"), heroEl = $("#hero");
+  function showTools() { heroEl.hidden = true; viewHome.hidden = true; viewTools.hidden = false; window.scrollTo(0, 0); }
+  function showHome() { heroEl.hidden = false; viewTools.hidden = true; viewHome.hidden = false; window.scrollTo(0, 0); }
   $("#btnTools").addEventListener("click", showTools);
   $("#railTools").addEventListener("click", showTools);
   $("#backHome").addEventListener("click", showHome);
@@ -910,7 +910,7 @@
   function toolDisease() {
     var insurers = D.insurers || [];
     return {
-      html: '<div class="search-in"><input id="dsQ" type="search" placeholder="질환명을 입력하세요 (예: 갑상선, 고혈압)" autocomplete="off"><span class="clr">⌕</span></div>' +
+      html: '<div class="search-in"><input id="dsQ" type="search" placeholder="질환명을 입력하세요 (예: 갑상선, 고혈압)" autocomplete="off"></div>' +
         '<div class="form-grid" style="margin-top:10px"><div class="fld"><span>보험사</span><select id="dsI"><option value="">전체 보험사</option>' +
         insurers.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") + "</select></div></div>" +
         '<div id="dsOut" class="res-list"></div>' +
@@ -941,12 +941,16 @@
               seen[key] = 1; list.push(r);
             });
             var shown = list.slice(0, 30);
-            html += '<div class="res-card"><h5>' + esc(names[idx]) + "<span>" + list.length + "건</span></h5>" +
-              '<table class="res-tbl"><thead><tr><th>보험사</th><th>최소 경과</th><th>치료기간</th><th>수술</th><th>비고</th></tr></thead><tbody>' +
+            html += '<div class="res-card"><h5>' + esc(names[idx]) + '<span>' + list.length + '건</span></h5>' +
               shown.map(function (r) {
-                return "<tr><td>" + esc(D.insurers[r[0]]) + "</td><td>" + esc(D.elapsed[r[1]]) + "</td><td>" +
-                  esc(D.period[r[2]]) + "</td><td>" + esc(D.surgery[r[3]]) + "</td><td>" + esc(D.remarks[r[4]]) + "</td></tr>";
-              }).join("") + "</tbody></table>" +
+                var rm = D.remarks[r[4]];
+                return '<div class="r-item"><div class="r-head"><b>' + esc(D.insurers[r[0]]) + '</b></div>' +
+                  '<div class="r-chips">' +
+                  '<span><i>최소 경과</i>' + esc(D.elapsed[r[1]] || "-") + '</span>' +
+                  '<span><i>치료기간</i>' + esc(D.period[r[2]] || "-") + '</span>' +
+                  '<span><i>수술</i>' + esc(D.surgery[r[3]] || "-") + '</span>' +
+                  '</div>' + (rm ? '<div class="r-note">' + esc(rm) + "</div>" : "") + "</div>";
+              }).join("") +
               (list.length > shown.length ? '<p class="hint">외 ' + (list.length - shown.length) + "건은 보험사를 선택해 좁혀 보세요.</p>" : "") +
               "</div>";
           });
@@ -962,7 +966,7 @@
   /* ═══════════════ 14. 수술분류표 검색 ═══════════════ */
   function toolSurgery() {
     return {
-      html: '<div class="search-in"><input id="sgQ" type="search" placeholder="수술명을 입력하세요 (예: 충수, 백내장, 도수)" autocomplete="off"><span class="clr">⌕</span></div>' +
+      html: '<div class="search-in"><input id="sgQ" type="search" placeholder="수술명을 입력하세요 (예: 충수, 백내장, 도수)" autocomplete="off"></div>' +
         '<div class="res-list" id="sgOut"></div>' +
         '<p class="hint">보험학교 수술분류표 3,316건(1-3/1-5 · 1-7/1-8)을 전산에 넣었습니다. 수술명·별칭으로 검색됩니다.</p>',
       init: function () {
@@ -976,13 +980,17 @@
             if (hay.indexOf(query) > -1) hits.push(rows[i]);
           }
           if (!hits.length) { out.innerHTML = '<p class="soft-note">일치하는 수술이 없습니다.</p>'; return; }
-          out.innerHTML = '<table class="res-tbl"><thead><tr><th>수술명</th><th>구분</th><th>1-3</th><th>1-5</th><th>1-7</th><th>1-8</th><th>비고</th></tr></thead><tbody>' +
+          var html = '<div class="res-card"><h5>' + hits.length + "건<span>" + esc(q.value.trim()) + "</span></h5>" +
             hits.map(function (r) {
-              return '<tr><td style="word-break:keep-all">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" +
-                esc(r[2] || "-") + "</td><td>" + esc(r[3] || "-") + "</td><td>" + esc(r[4] || "-") + "</td><td>" +
-                esc(r[5] || "-") + "</td><td>" + esc(r[6] || "") + "</td></tr>";
-            }).join("") + "</tbody></table>" +
+              var chips = "";
+              if (r[2] || r[3]) chips += '<span><i>1-3</i>' + esc(r[2] || "-") + '</span><span><i>1-5</i>' + esc(r[3] || "-") + '</span>';
+              if (r[4] || r[5]) chips += '<span><i>1-7</i>' + esc(r[4] || "-") + '</span><span><i>1-8</i>' + esc(r[5] || "-") + '</span>';
+              return '<div class="r-item"><div class="r-head"><b>' + esc(r[0]) + '</b><span class="tag">' + esc(r[1]) + '</span></div>' +
+                '<div class="r-chips">' + chips + '</div>' +
+                (r[6] ? '<div class="r-note">' + esc(r[6]) + "</div>" : "") + "</div>";
+            }).join("") + "</div>" +
             (hits.length >= 80 ? '<p class="hint">80건까지만 표시합니다. 검색어를 좁혀 주세요.</p>' : "");
+          out.innerHTML = html;
         }
         q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
         render();
@@ -993,7 +1001,7 @@
   /* ═══════════════ 15. 상병코드(KCD) 검색 ═══════════════ */
   function toolKcd() {
     return {
-      html: '<div class="search-in"><input id="kcQ" type="search" placeholder="상병명 또는 코드 (예: 급성 충수염, K35)" autocomplete="off"><span class="clr">⌕</span></div>' +
+      html: '<div class="search-in"><input id="kcQ" type="search" placeholder="상병명 또는 코드 (예: 급성 충수염, K35)" autocomplete="off"></div>' +
         '<div class="res-list" id="kcOut"></div>' +
         '<p class="hint">KCD-8 3단 분류 1,675개를 넣었습니다. 세분류(4자리)까지 확인해야 할 때는 KOICD를 함께 쓰세요.</p>',
       init: function () {
@@ -1008,10 +1016,9 @@
             if (code.indexOf(query) === 0 || name.indexOf(query) > -1) hits.push(rows[i]);
           }
           if (!hits.length) { out.innerHTML = '<p class="soft-note">일치하는 상병코드가 없습니다.</p>'; return; }
-          out.innerHTML = '<table class="res-tbl"><thead><tr><th style="width:84px">코드</th><th>상병명</th></tr></thead><tbody>' +
-            hits.map(function (r) {
-              return '<tr><td class="code">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";
-            }).join("") + "</tbody></table>";
+          out.innerHTML = '<div class="res-card">' + hits.map(function (r) {
+              return '<div class="r-kcd"><span class="code" style="min-width:52px">' + esc(r[0]) + '</span><span>' + esc(r[1]) + "</span></div>";
+            }).join("") + "</div>";
         }
         q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 120); });
         render();

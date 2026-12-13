@@ -130,17 +130,17 @@
   .cat-head{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
   .cat-head h2{margin:0;font-size:15.5px;font-weight:800}
   .cat-head span{font-size:11.5px;color:var(--muted)}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:9px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:9px}
   .tile{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);
-    border-radius:13px;padding:11px 12px;text-align:left;box-shadow:var(--shadow);min-width:0;
+    border-radius:13px;padding:11px 12px;text-align:left;box-shadow:var(--shadow);min-width:0;min-height:58px;
     transition:transform .14s ease,border-color .14s ease}
   .tile:hover{transform:translateY(-2px);border-color:#cfd8ea}
   .tile .ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
     font-size:12px;font-weight:800;background:linear-gradient(150deg,#e9eefb,#d7e0f6);color:#16294a}
   .tile .ic.gold{background:linear-gradient(150deg,#fdf6e6,#f2e2ba);color:#8a6a18}
   .tile .tx{min-width:0;flex:1}
-  .tile .t1{display:block;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tile .t2{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .tile .t1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;font-weight:700;line-height:1.32;word-break:keep-all}
+  .tile .t2{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
   .tile .go{color:#b3bccb;font-size:12px;flex:0 0 auto}
   .tile .badge{font-size:10px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft);
     border:1px solid rgba(201,162,74,.5);border-radius:999px;padding:1px 6px;flex:0 0 auto}
@@ -209,9 +209,18 @@
   .res-card{border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-top:10px;background:var(--card)}
   .res-card h5{margin:0 0 4px;font-size:14px;font-weight:800}
   .res-card h5 span{font-size:11px;color:var(--muted);font-weight:700;margin-left:6px}
-  .res-list{max-height:430px;overflow:auto;margin-top:10px}
+  .res-list{margin-top:10px}
   .code{font-variant-numeric:tabular-nums;font-weight:800}
   .tag{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--chip);border:1px solid var(--line);color:var(--muted);margin-left:6px}
+  .r-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+  .r-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .r-head b{font-size:13.5px;font-weight:800}
+  .r-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .r-chips span{font-size:11.5px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:2px 7px}
+  .r-chips span i{font-style:normal;color:var(--muted);margin-right:4px;font-size:10.5px}
+  .r-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px;word-break:keep-all}
+  .r-kcd{display:flex;gap:10px;align-items:baseline;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .r-kcd:last-child{border-bottom:0}
   .rowline{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
   .rowline:last-child{border-bottom:0}
   .rowline .nm2{font-weight:700}
@@ -340,7 +349,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero" id="hero">
   <div class="hero-in">
     <div class="eyebrow">DODEUN PARTNERS · INFRA</div>
     <h1>든든파트너스 <span>전산</span></h1>

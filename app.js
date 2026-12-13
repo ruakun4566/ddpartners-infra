@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var D = window.DD_DATA || { companies: [], kcd: [], surgery: [], disNames: [], dis: [], folders: [] };
+  var D = window.DD_DATA || { companies: [], kcd: [], surgeryRows: [], disNames: [], dis: [], folders: [] , surgStatus: []};
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (v) {
@@ -948,7 +948,7 @@
                   '<div class="r-chips">' +
                   '<span><i>최소 경과</i>' + esc(D.elapsed[r[1]] || "-") + '</span>' +
                   '<span><i>치료기간</i>' + esc(D.period[r[2]] || "-") + '</span>' +
-                  '<span><i>수술</i>' + esc(D.surgery[r[3]] || "-") + '</span>' +
+                  '<span><i>수술</i>' + esc(D.surgStatus[r[3]] || "-") + '</span>' +
                   '</div>' + (rm ? '<div class="r-note">' + esc(rm) + "</div>" : "") + "</div>";
               }).join("") +
               (list.length > shown.length ? '<p class="hint">외 ' + (list.length - shown.length) + "건은 보험사를 선택해 좁혀 보세요.</p>" : "") +
@@ -974,7 +974,7 @@
         function render() {
           var query = String(q.value || "").replace(/\s/g, "");
           if (!query) { out.innerHTML = '<p class="soft-note">수술명 일부만 입력해도 됩니다. 예: <b>충수</b>, <b>백내장</b>, <b>골절</b></p>'; return; }
-          var rows = D.surgery || [], hits = [];
+          var rows = D.surgeryRows || [], hits = [];
           for (var i = 0; i < rows.length && hits.length < 80; i++) {
             var hay = (rows[i][0] + " " + (rows[i][7] || "")).replace(/\s/g, "");
             if (hay.indexOf(query) > -1) hits.push(rows[i]);

@@ -944,6 +944,7 @@
             html += '<div class="res-card"><h5>' + esc(names[idx]) + '<span>' + list.length + '건</span></h5>' +
               shown.map(function (r) {
                 var rm = D.remarks[r[4]];
+                if (rm === "-") rm = "";
                 return '<div class="r-item"><div class="r-head"><b>' + esc(D.insurers[r[0]]) + '</b></div>' +
                   '<div class="r-chips">' +
                   '<span><i>최소 경과</i>' + esc(D.elapsed[r[1]] || "-") + '</span>' +
@@ -980,7 +981,7 @@
             if (hay.indexOf(query) > -1) hits.push(rows[i]);
           }
           if (!hits.length) { out.innerHTML = '<p class="soft-note">일치하는 수술이 없습니다.</p>'; return; }
-          var html = '<div class="res-card"><h5>' + hits.length + "건<span>" + esc(q.value.trim()) + "</span></h5>" +
+          var html = '<div class="res-card"><h5>' + esc(q.value.trim()) + '<span>' + hits.length + '건</span></h5>' +
             hits.map(function (r) {
               var chips = "";
               if (r[2] || r[3]) chips += '<span><i>1-3</i>' + esc(r[2] || "-") + '</span><span><i>1-5</i>' + esc(r[3] || "-") + '</span>';

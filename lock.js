@@ -99,10 +99,10 @@
     var setup = mode === "setup";
     var change = mode === "change";
     $("#lockTitle").textContent = setup
-      ? "🔒 비공개 전산 · 비밀번호 설정"
-      : change ? "🔒 비밀번호 변경" : "🔒 비밀번호를 입력하세요";
+      ? "비밀번호 설정"
+      : change ? "비밀번호 변경" : "비밀번호를 입력하세요";
     $("#lockSub").textContent = setup
-      ? "설계사 전용 전산이에요. 처음 한 번, 쓸 비밀번호를 정해 주세요."
+      ? "든든파트너스 전산 · 설계사 전용이에요. 처음 한 번, 쓸 비밀번호를 정해 주세요."
       : change ? "지금 쓰는 비밀번호를 확인한 뒤 새 비밀번호로 바꿔요."
       : "든든파트너스 전산이에요. 설정한 비밀번호를 입력해 주세요.";
     $("#curWrap").hidden = !change;

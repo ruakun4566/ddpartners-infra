@@ -125,7 +125,7 @@
     if (sub) sub.textContent = CFG.sub;
     var form = $("#lockForm");
     if (form) form.hidden = false;
-    var rec = $("#recoverPanel");
+    var rec = $("#recoverForm");
     if (rec) rec.hidden = true;
     var res = $("#recoverResult");
     if (res) res.hidden = true;
@@ -168,7 +168,7 @@
   function showRecover() {
     var form = $("#lockForm");
     if (form) form.hidden = true;
-    var rec = $("#recoverPanel");
+    var rec = $("#recoverForm");
     if (rec) rec.hidden = false;
     var res = $("#recoverResult");
     if (res) res.hidden = true;
@@ -181,7 +181,7 @@
   }
 
   function showPassword() {
-    var rec = $("#recoverPanel");
+    var rec = $("#recoverForm");
     if (rec) rec.hidden = true;
     var res = $("#recoverResult");
     if (!res) return;
